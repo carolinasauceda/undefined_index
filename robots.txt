@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.undefinedindex.com.mx/sitemap.xml
+Sitemap: https://undefinedindex.com.mx/sitemap.xml
