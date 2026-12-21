@@ -2,19 +2,21 @@
 const toggle = document.querySelector('.nav-toggle');
 const menu = document.getElementById('menu');
 
-toggle.addEventListener('click', () => {
-  const open = toggle.getAttribute('aria-expanded') === 'true';
-  toggle.setAttribute('aria-expanded', String(!open));
-  toggle.setAttribute('aria-label', open ? 'Abrir menú' : 'Cerrar menú');
-  menu.classList.toggle('open', !open);
-});
+if (toggle && menu) {
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    toggle.setAttribute('aria-label', open ? 'Abrir menú' : 'Cerrar menú');
+    menu.classList.toggle('open', !open);
+  });
 
-menu.querySelectorAll('a').forEach((link) =>
-  link.addEventListener('click', () => {
-    toggle.setAttribute('aria-expanded', 'false');
-    menu.classList.remove('open');
-  })
-);
+  menu.querySelectorAll('a').forEach((link) =>
+    link.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      menu.classList.remove('open');
+    })
+  );
+}
 
 // Animación de aparición al hacer scroll
 const targets = document.querySelectorAll('.service-card, .steps li, .section-head, .faq details, .contact-form');
@@ -33,12 +35,12 @@ if ('IntersectionObserver' in window) {
 // ---------------------------------------------------------
 // Correo protegido: se arma aquí para que no aparezca en el HTML
 // ---------------------------------------------------------
-const emailLink = document.querySelector('.js-email');
-const contactEmail = emailLink ? `${emailLink.dataset.u}@${emailLink.dataset.d}` : '';
-if (emailLink) {
-  emailLink.href = `mailto:${contactEmail}`;
-  emailLink.textContent = contactEmail;
-}
+let contactEmail = '';
+document.querySelectorAll('.js-email').forEach((link) => {
+  contactEmail = `${link.dataset.u}@${link.dataset.d}`;
+  link.href = `mailto:${contactEmail}`;
+  link.textContent = contactEmail;
+});
 
 // ---------------------------------------------------------
 // Formulario de contacto con protección anti-spam
@@ -123,4 +125,5 @@ if (form) {
 }
 
 // Año actual en el pie de página
-document.getElementById('year').textContent = new Date().getFullYear();
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();

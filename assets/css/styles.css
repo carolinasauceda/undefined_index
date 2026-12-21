@@ -282,6 +282,20 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; margin: 0 0 .5em; 
 .site-footer nav .social-link:hover { color: var(--red); }
 .copy { grid-column: 1 / -1; color: var(--gray-dark); font-size: .85rem; margin: 0; text-align: center; border-top: 1px solid var(--line); padding-top: 1.5rem; }
 
+/* ---------- Páginas legales ---------- */
+.legal h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; text-transform: uppercase; }
+.legal h2 { font-size: 1.3rem; font-weight: 600; margin: 2.5rem 0 .75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.legal p, .legal li { color: #d4d4d4; }
+.legal ul { padding-left: 1.25rem; }
+.legal li { margin-bottom: .4rem; }
+.legal li::marker { color: var(--red); }
+.legal a:not(.btn) { color: var(--white); text-decoration-color: var(--red); text-underline-offset: 3px; }
+.legal a:not(.btn):hover { color: var(--red); }
+.legal-date { color: var(--gray) !important; font-size: .9rem; }
+.legal-back { margin-top: 3rem; }
+
+.check a { color: var(--white); text-decoration-color: var(--red); text-underline-offset: 3px; }
+
 /* ---------- Animación de aparición ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
