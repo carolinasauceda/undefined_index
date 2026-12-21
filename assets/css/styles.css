@@ -254,6 +254,20 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; margin: 0 0 .5em; 
 }
 .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { outline: none; border-color: var(--red); }
 .contact-form .btn { justify-self: start; }
+.contact-form .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+/* Campo trampa: fuera de la vista sin usar display:none (algunos bots lo detectan) */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.contact-form .check {
+  display: flex; align-items: flex-start; gap: .6rem;
+  font-family: var(--font-body); font-size: .9rem; letter-spacing: 0; color: #cfcfcf; cursor: pointer;
+}
+.contact-form .check input { width: 18px; height: 18px; margin-top: .15rem; accent-color: var(--red); padding: 0; flex-shrink: 0; }
+.contact-form .invalid { border-color: var(--red); }
+.form-status { margin: 0; font-size: .95rem; min-height: 1.4em; }
+.form-status.error { color: #ff6b6b; }
+.form-status.ok { color: #7ee2a8; }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 3rem 0; background: var(--black); }
@@ -263,6 +277,9 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; margin: 0 0 .5em; 
 .site-footer nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: flex-end; margin: 0; padding: 0; }
 .site-footer nav a { text-decoration: none; color: var(--gray); font-size: .9rem; }
 .site-footer nav a:hover { color: var(--white); }
+.site-footer nav ul { align-items: center; }
+.social-link { display: inline-flex; }
+.site-footer nav .social-link:hover { color: var(--red); }
 .copy { grid-column: 1 / -1; color: var(--gray-dark); font-size: .85rem; margin: 0; text-align: center; border-top: 1px solid var(--line); padding-top: 1.5rem; }
 
 /* ---------- Animación de aparición ---------- */

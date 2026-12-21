@@ -11,8 +11,7 @@
   <meta name="author" content="Undefined Index">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0A0A0A">
-  <!-- TODO: reemplazar por el dominio real -->
-  <link rel="canonical" href="https://www.undefinedindex.com/">
+  <link rel="canonical" href="https://www.undefinedindex.com.mx/">
 
   <!-- Open Graph / redes sociales -->
   <meta property="og:type" content="website">
@@ -20,15 +19,15 @@
   <meta property="og:site_name" content="Undefined Index">
   <meta property="og:title" content="Undefined Index | Software a la medida, Diseño web y Branding digital">
   <meta property="og:description" content="Herramientas digitales que optimizan tus procesos, sitios web que reflejan tu marca y estrategias para crecer en redes sociales.">
-  <meta property="og:url" content="https://www.undefinedindex.com/">
-  <meta property="og:image" content="https://www.undefinedindex.com/assets/img/og-undefined-index.jpg">
+  <meta property="og:url" content="https://www.undefinedindex.com.mx/">
+  <meta property="og:image" content="https://www.undefinedindex.com.mx/assets/img/og-undefined-index.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Desarrolladora de Undefined Index programando en un teclado iluminado">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Undefined Index | Servicios digitales">
   <meta name="twitter:description" content="Software a la medida, diseño web, consultorías y branding digital.">
-  <meta name="twitter:image" content="https://www.undefinedindex.com/assets/img/og-undefined-index.jpg">
+  <meta name="twitter:image" content="https://www.undefinedindex.com.mx/assets/img/og-undefined-index.jpg">
 
   <!-- Iconos -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -50,13 +49,14 @@
     "@graph": [
       {
         "@type": "ProfessionalService",
-        "@id": "https://www.undefinedindex.com/#empresa",
+        "@id": "https://www.undefinedindex.com.mx/#empresa",
         "name": "Undefined Index",
         "alternateName": "[UI] Undefined Index",
-        "url": "https://www.undefinedindex.com/",
-        "logo": "https://www.undefinedindex.com/assets/img/logo.svg",
-        "image": "https://www.undefinedindex.com/assets/img/og-undefined-index.jpg",
+        "url": "https://www.undefinedindex.com.mx/",
+        "logo": "https://www.undefinedindex.com.mx/assets/img/logo.svg",
+        "image": "https://www.undefinedindex.com.mx/assets/img/og-undefined-index.jpg",
         "description": "Servicios digitales: software a la medida, diseño web, consultorías y branding digital y redes sociales.",
+        "sameAs": ["https://www.linkedin.com/in/ingrid-carolina-sauceda-pe%C3%B1a-8137291b8/"],
         "areaServed": "MX",
         "knowsLanguage": "es",
         "hasOfferCatalog": {
@@ -72,11 +72,11 @@
       },
       {
         "@type": "WebSite",
-        "@id": "https://www.undefinedindex.com/#web",
-        "url": "https://www.undefinedindex.com/",
+        "@id": "https://www.undefinedindex.com.mx/#web",
+        "url": "https://www.undefinedindex.com.mx/",
         "name": "Undefined Index",
         "inLanguage": "es-MX",
-        "publisher": {"@id": "https://www.undefinedindex.com/#empresa"}
+        "publisher": {"@id": "https://www.undefinedindex.com.mx/#empresa"}
       },
       {
         "@type": "FAQPage",
@@ -292,19 +292,25 @@
           <p class="eyebrow">[ 04 ]</p>
           <h2 id="contacto-title">Hagamos <span class="tag">tu idea</span> realidad</h2>
           <p class="lead">Cuéntanos qué necesitas y te respondemos con una propuesta sin compromiso.</p>
-          <!-- TODO: reemplazar con los datos reales de contacto -->
           <ul class="contact-list">
-            <li><span>Correo</span> <a href="mailto:contacto@undefinedindex.com">contacto@undefinedindex.com</a></li>
-            <li><span>WhatsApp</span> <a href="https://wa.me/520000000000" rel="noopener">+52 00 0000 0000</a></li>
+            <!-- El correo se arma con JavaScript para que los bots no lo encuentren en el HTML -->
+            <li><span>Correo</span> <a class="js-email" data-u="i.carolina.sauceda" data-d="gmail.com" href="#contacto">i.carolina.sauceda [arroba] gmail.com</a></li>
+            <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/ingrid-carolina-sauceda-pe%C3%B1a-8137291b8/" target="_blank" rel="noopener">Ver perfil</a></li>
           </ul>
         </div>
-        <form class="contact-form" id="contact-form" action="mailto:contacto@undefinedindex.com" method="post" enctype="text/plain">
+        <form class="contact-form" id="contact-form" novalidate>
           <label>Nombre
-            <input type="text" name="nombre" autocomplete="name" required>
+            <input type="text" name="nombre" autocomplete="name" required minlength="2" maxlength="80">
           </label>
           <label>Correo electrónico
-            <input type="email" name="correo" autocomplete="email" required>
+            <input type="email" name="correo" autocomplete="email" required maxlength="120">
           </label>
+          <!-- Trampa para bots: invisible para personas; si se llena, el envío se descarta -->
+          <div class="hp-field" aria-hidden="true">
+            <label>Deja este campo vacío
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+            </label>
+          </div>
           <label>Servicio de interés
             <select name="servicio">
               <option>Software a la medida</option>
@@ -315,9 +321,14 @@
             </select>
           </label>
           <label>Mensaje
-            <textarea name="mensaje" rows="4" required></textarea>
+            <textarea name="mensaje" rows="4" required minlength="10" maxlength="2000"></textarea>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="humano" required>
+            <span>No soy un robot y acepto ser contactado sobre mi solicitud</span>
           </label>
           <button type="submit" class="btn">Enviar mensaje</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -335,6 +346,11 @@
           <li><a href="#servicios">Diseño web</a></li>
           <li><a href="#servicios">Consultorías</a></li>
           <li><a href="#servicios">Branding digital</a></li>
+          <li>
+            <a href="https://www.linkedin.com/in/ingrid-carolina-sauceda-pe%C3%B1a-8137291b8/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn de Undefined Index">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            </a>
+          </li>
         </ul>
       </nav>
       <p class="copy">© <span id="year">2026</span> Undefined Index. Todos los derechos reservados.</p>
