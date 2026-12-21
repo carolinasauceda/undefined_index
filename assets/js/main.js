@@ -111,6 +111,10 @@ if (form) {
 
     // Todo bien: abre el correo con el mensaje listo
     localStorage.setItem('ui_last_submit', String(Date.now()));
+
+    // Evento para Google Tag Manager / Analytics (solo envíos válidos, sin datos personales)
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'generate_lead', form_name: 'contacto', service: data.get('servicio') });
     const subject = `Solicitud de ${data.get('servicio')} – ${nombre}`;
     const body = `Nombre: ${nombre}\nCorreo: ${correo}\nServicio: ${data.get('servicio')}\n\n${mensaje}`;
     window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
