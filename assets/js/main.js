@@ -19,7 +19,7 @@ if (toggle && menu) {
 }
 
 // Animación de aparición al hacer scroll
-const targets = document.querySelectorAll('.service-card, .steps li, .section-head, .faq details, .contact-form');
+const targets = document.querySelectorAll('.service-card, .experience-grid li, .steps li, .section-head, .faq details, .contact-form');
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {

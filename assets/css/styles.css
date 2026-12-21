@@ -203,6 +203,41 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; margin: 0 0 .5em; 
   color: var(--red); font-weight: 700; font-size: 1.2rem; line-height: 1;
 }
 
+/* ---------- Experiencia ---------- */
+.experience { display: grid; grid-template-columns: .9fr 1.1fr; gap: 4rem; align-items: start; }
+.experience-intro { position: sticky; top: 110px; }
+.experience-intro h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 400; text-transform: uppercase; }
+.chips-label {
+  margin: 2rem 0 .75rem; font-family: var(--font-head); font-size: .8rem;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--gray);
+}
+.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.chips li {
+  border: 1px solid var(--line); border-radius: 999px; padding: .4rem 1rem;
+  font-size: .9rem; color: #e5e5e5; background: var(--black);
+  transition: border-color .2s, color .2s;
+}
+.chips li:hover { border-color: var(--red); color: var(--white); }
+
+.experience-grid {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+}
+.experience-grid li {
+  padding: 1.75rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  position: relative; transition: background .25s;
+}
+.experience-grid li:hover { background: var(--surface); }
+.exp-bracket {
+  display: inline-block; font-family: var(--font-head); font-weight: 300; font-size: 1.6rem;
+  color: var(--red); letter-spacing: .15em; line-height: 1; margin-bottom: .9rem;
+  transition: letter-spacing .25s;
+}
+.experience-grid li:hover .exp-bracket { letter-spacing: .4em; }
+.experience-grid h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: .4rem; }
+.experience-grid p { margin: 0; color: var(--gray); font-size: .95rem; }
+
 /* ---------- Banda de facturación ---------- */
 .invoice-band { background: var(--red); padding: 2.25rem 0; }
 .invoice-inner { display: flex; align-items: center; gap: 1.5rem; }
@@ -310,6 +345,8 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; margin: 0 0 .5em; 
   .hero { grid-template-columns: 1fr; }
   .hero-media { order: -1; margin: 0 14px; }
   .services { grid-template-columns: 1fr; }
+  .experience { grid-template-columns: 1fr; gap: 2.5rem; }
+  .experience-intro { position: static; }
   .steps { grid-template-columns: repeat(2, 1fr); row-gap: 2.5rem; }
   .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .invoice-inner { flex-direction: column; text-align: center; }
@@ -328,6 +365,7 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; margin: 0 0 .5em; 
 }
 @media (max-width: 560px) {
   .steps { grid-template-columns: 1fr; }
+  .experience-grid { grid-template-columns: 1fr; }
   .brand-name { display: none; }
   .footer-inner { grid-template-columns: 1fr; justify-items: center; }
   .site-footer nav ul { justify-content: center; }
