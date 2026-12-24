@@ -238,6 +238,33 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; margin: 0 0 .5em; 
 .experience-grid h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: .4rem; }
 .experience-grid p { margin: 0; color: var(--gray); font-size: .95rem; }
 
+/* ---------- Local: Matamoros ---------- */
+.local { position: relative; overflow: hidden; }
+.local-inner { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.local-bg {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  margin: 0; font-family: var(--font-head); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(5rem, 16vw, 14rem); line-height: 1; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1px rgba(255, 36, 36, .18);
+  pointer-events: none; user-select: none; z-index: 0;
+}
+.local-text, .local-list { position: relative; z-index: 1; }
+.local-text h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 400; text-transform: uppercase; }
+.local-text .btn { margin-top: 1rem; }
+.local-list { list-style: none; padding: 0; margin: 0; }
+.local-list li {
+  padding: 1rem 0 1rem 2.25rem; border-bottom: 1px solid var(--line); position: relative; color: var(--gray);
+}
+.local-list li:first-child { border-top: 1px solid var(--line); }
+.local-list li::before {
+  content: ""; position: absolute; left: 0; top: 1.35rem; width: 14px; height: 14px;
+  border: 2px solid var(--red); border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+}
+.local-list strong { color: var(--white); font-weight: 600; }
+
+.contact-value { color: var(--white) !important; text-transform: none !important; letter-spacing: 0 !important; font-family: var(--font-body) !important; font-size: 1rem !important; }
+.footer-place { margin: 0; color: var(--gray-dark); font-size: .8rem; }
+
 /* ---------- Banda de facturación ---------- */
 .invoice-band { background: var(--red); padding: 2.25rem 0; }
 .invoice-inner { display: flex; align-items: center; gap: 1.5rem; }
@@ -347,6 +374,8 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; margin: 0 0 .5em; 
   .services { grid-template-columns: 1fr; }
   .experience { grid-template-columns: 1fr; gap: 2.5rem; }
   .experience-intro { position: static; }
+  .local-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .local-bg { top: 2rem; transform: translateX(-50%); }
   .steps { grid-template-columns: repeat(2, 1fr); row-gap: 2.5rem; }
   .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .invoice-inner { flex-direction: column; text-align: center; }
